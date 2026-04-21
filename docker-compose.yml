@@ -1,0 +1,79 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8
+    container_name: wealthmind-db
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-wealthmind}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-wealthmind123}
+      MYSQL_USER: ${DB_USER:-wealthmind}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-wealthmind123}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_PASSWORD:-wealthmind123}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - wealthmind-net
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: wealthmind-backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/${DB_NAME:-wealthmind}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-wealthmind123}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      JWT_SECRET: ${JWT_SECRET:-changethissecrettoatleast32characters}
+      JWT_EXPIRY_MINUTES: ${JWT_EXPIRY_MINUTES:-60}
+      REFRESH_TOKEN_EXPIRY_DAYS: ${REFRESH_TOKEN_EXPIRY_DAYS:-30}
+      AI_MODEL: ${AI_MODEL:-claude-sonnet-4-20250514}
+      AI_CALLS_PER_USER_PER_DAY: ${AI_CALLS_PER_USER_PER_DAY:-20}
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-prod}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - wealthmind-net
+    expose:
+      - "8080"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: /api
+    container_name: wealthmind-frontend
+    networks:
+      - wealthmind-net
+    expose:
+      - "80"
+
+  nginx:
+    image: nginx:alpine
+    container_name: wealthmind-nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - backend
+      - frontend
+    networks:
+      - wealthmind-net
+
+volumes:
+  mysql_data:
+
+networks:
+  wealthmind-net:
+    driver: bridge
