@@ -1,6 +1,6 @@
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
-  ResponsiveContainer, LinearGradient, defs
+  ResponsiveContainer
 } from 'recharts'
 import { formatINR } from '../../lib/utils'
 
@@ -32,14 +32,6 @@ export default function SpendingChart({ data, budget }) {
     <div className="relative">
       <ResponsiveContainer width="100%" height={180}>
         <LineChart data={data} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
-          <defs>
-            <linearGradient id="spendGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#e05a5a" />
-              <stop offset="40%" stopColor="#e09040" />
-              <stop offset="70%" stopColor="#e0d040" />
-              <stop offset="100%" stopColor="#4caf7d" />
-            </linearGradient>
-          </defs>
           <CartesianGrid strokeDasharray="3 3" stroke="#1e2430" vertical={false} />
           <XAxis dataKey="month" tick={{ fill: '#444d5e', fontSize: 11 }} axisLine={false} tickLine={false} />
           <YAxis tick={{ fill: '#444d5e', fontSize: 11 }} axisLine={false} tickLine={false}
@@ -48,7 +40,7 @@ export default function SpendingChart({ data, budget }) {
           <Line
             type="monotone"
             dataKey="amount"
-            stroke="url(#spendGrad)"
+            stroke="#4f8ef7"
             strokeWidth={2.5}
             dot={{ fill: '#4f8ef7', r: 3, strokeWidth: 0 }}
             activeDot={{ r: 5, fill: '#4f8ef7' }}

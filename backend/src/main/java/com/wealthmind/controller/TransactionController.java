@@ -79,16 +79,6 @@ public class TransactionController {
         return ResponseEntity.ok(transactionService.updateCategory(user, id, body.get("category")));
     }
 
-    @PatchMapping("/{id}/mood")
-    public ResponseEntity<TransactionDto> updateMood(
-        @AuthenticationPrincipal UserDetails userDetails,
-        @PathVariable Long id,
-        @RequestBody Map<String, String> body) {
-        User user = userService.getCurrentUser(userDetails.getUsername());
-        Transaction.MoodTag mood = Transaction.MoodTag.valueOf(body.get("moodTag").toUpperCase());
-        return ResponseEntity.ok(transactionService.updateMoodTag(user, id, mood));
-    }
-
     @GetMapping("/summary")
     public ResponseEntity<Map<String, Object>> getSummary(
         @AuthenticationPrincipal UserDetails userDetails,

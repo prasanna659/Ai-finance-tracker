@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { Search, ChevronLeft, ChevronRight } from 'lucide-react'
+import { Search, ChevronLeft, ChevronRight, Plus } from 'lucide-react'
 import { txApi } from '../lib/api'
-import { formatINR, formatDate, CATEGORIES, MOOD_STYLES } from '../lib/utils'
+import { formatINR, formatDate, CATEGORIES } from '../lib/utils'
 import CategoryPill from '../components/ui/CategoryPill'
 import PageHeader from '../components/ui/PageHeader'
+import Modal from '../components/ui/Modal'
 import toast from 'react-hot-toast'
 
 export default function TransactionsPage() {
@@ -26,11 +27,6 @@ export default function TransactionsPage() {
       setEditingId(null)
       toast.success('Category updated')
     },
-  })
-
-  const moodMutation = useMutation({
-    mutationFn: ({ id, moodTag }) => txApi.updateMood(id, moodTag),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['transactions'] }),
   })
 
   const transactions = data?.content || []
@@ -62,16 +58,16 @@ export default function TransactionsPage() {
           <table className="w-full">
             <thead>
               <tr style={{ borderBottom: '1px solid #1e2430' }}>
-                {['Date', 'Merchant', 'Category', 'Mood', 'Amount', 'Status'].map(h => (
+                {['Date', 'Merchant', 'Category', 'Amount', 'Status'].map(h => (
                   <th key={h} className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider" style={{ color: '#444d5e' }}>{h}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {isLoading ? (
-                <tr><td colSpan={6} className="text-center py-12 text-sm" style={{ color: '#444d5e' }}>Loading...</td></tr>
+                <tr><td colSpan={5} className="text-center py-12 text-sm" style={{ color: '#444d5e' }}>Loading...</td></tr>
               ) : filtered.length === 0 ? (
-                <tr><td colSpan={6} className="text-center py-12 text-sm" style={{ color: '#444d5e' }}>
+                <tr><td colSpan={5} className="text-center py-12 text-sm" style={{ color: '#444d5e' }}>
                   No transactions found. Import a CSV from the Dashboard.
                 </td></tr>
               ) : filtered.map(tx => (
@@ -104,19 +100,6 @@ export default function TransactionsPage() {
                         <CategoryPill category={tx.category || 'Other'} size="xs" />
                       </button>
                     )}
-                  </td>
-                  <td className="px-4 py-3">
-                    <select
-                      value={tx.moodTag || ''}
-                      onChange={e => e.target.value && moodMutation.mutate({ id: tx.id, moodTag: e.target.value })}
-                      className="text-xs py-0.5 px-1.5 rounded"
-                      style={{ background: 'transparent', border: '1px solid #1e2430', color: '#8b92a5' }}
-                    >
-                      <option value="">— Tag</option>
-                      {Object.entries(MOOD_STYLES).map(([k, v]) => (
-                        <option key={k} value={k}>{v.label}</option>
-                      ))}
-                    </select>
                   </td>
                   <td className="px-4 py-3 text-sm font-semibold whitespace-nowrap" style={{ color: tx.type === 'CREDIT' ? '#4caf7d' : '#e05a5a' }}>
                     {tx.type === 'CREDIT' ? '+' : '-'}{formatINR(tx.amount)}

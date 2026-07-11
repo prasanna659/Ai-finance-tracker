@@ -9,11 +9,18 @@ import AccountsPage from './pages/AccountsPage'
 import BudgetsPage from './pages/BudgetsPage'
 import InsightsPage from './pages/InsightsPage'
 import NetWorthPage from './pages/NetWorthPage'
-import WhatIfPage from './pages/WhatIfPage'
-import SplitsPage from './pages/SplitsPage'
 import RecurringsPage from './pages/RecurringsPage'
 import ProfilePage from './pages/ProfilePage'
 import CategoriesPage from './pages/CategoriesPage'
+import AiAssistantPage from './pages/AiAssistantPage'
+import SavingsGoalsPage from './pages/SavingsGoalsPage'
+import BillsPage from './pages/BillsPage'
+import PaymentsPage from './pages/PaymentsPage'
+import NotificationsPage from './pages/NotificationsPage'
+import HealthScorePage from './pages/HealthScorePage'
+import InvestmentsPage from './pages/InvestmentsPage'
+import ReceiptScannerPage from './pages/ReceiptScannerPage'
+import ReportsPage from './pages/ReportsPage'
 
 function PrivateRoute({ children }) {
   const token = useAuthStore(s => s.token)
@@ -28,17 +35,28 @@ export default function App() {
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/" element={<PrivateRoute><AppLayout /></PrivateRoute>}>
           <Route index element={<Navigate to="/dashboard" replace />} />
-          <Route path="dashboard" element={<DashboardPage />} />
-          <Route path="transactions" element={<TransactionsPage />} />
-          <Route path="accounts" element={<AccountsPage />} />
-          <Route path="budgets" element={<BudgetsPage />} />
-          <Route path="insights" element={<InsightsPage />} />
-          <Route path="networth" element={<NetWorthPage />} />
-          <Route path="whatif" element={<WhatIfPage />} />
-          <Route path="splits" element={<SplitsPage />} />
-          <Route path="recurrings" element={<RecurringsPage />} />
-          <Route path="categories" element={<CategoriesPage />} />
-          <Route path="profile" element={<ProfilePage />} />
+          <Route path="dashboard"     element={<DashboardPage />} />
+          <Route path="transactions"  element={<TransactionsPage />} />
+          <Route path="accounts"      element={<AccountsPage />} />
+          <Route path="budgets"       element={<BudgetsPage />} />
+          <Route path="insights"      element={<InsightsPage />} />
+          <Route path="networth"      element={<NetWorthPage />} />
+          <Route path="recurrings"    element={<RecurringsPage />} />
+          <Route path="categories"    element={<CategoriesPage />} />
+          <Route path="goals"         element={<SavingsGoalsPage />} />
+          <Route path="bills"         element={<BillsPage />} />
+          <Route path="payments"      element={<PaymentsPage />} />
+          <Route path="health"        element={<HealthScorePage />} />
+          <Route path="ai"            element={<AiAssistantPage />} />
+          <Route path="notifications" element={<NotificationsPage />} />
+          <Route path="profile"       element={<ProfilePage />} />
+          <Route path="investments"   element={<InvestmentsPage />} />
+          <Route path="receipts"      element={<ReceiptScannerPage />} />
+          <Route path="reports"       element={<ReportsPage />} />
+          {/* Legacy redirect for old what-if and futureself links */}
+          <Route path="whatif"        element={<Navigate to="/ai" replace />} />
+          <Route path="futureself"    element={<Navigate to="/ai" replace />} />
+          <Route path="splits"        element={<Navigate to="/dashboard" replace />} />
         </Route>
       </Routes>
     </BrowserRouter>

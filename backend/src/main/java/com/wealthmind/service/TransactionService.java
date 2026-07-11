@@ -90,15 +90,6 @@ public class TransactionService {
     }
 
     @Transactional
-    public TransactionDto updateMoodTag(User user, Long txId, Transaction.MoodTag moodTag) {
-        Transaction tx = transactionRepository.findById(txId)
-            .filter(t -> t.getUser().getId().equals(user.getId()))
-            .orElseThrow(() -> new IllegalArgumentException("Transaction not found"));
-        tx.setMoodTag(moodTag);
-        return TransactionDto.from(transactionRepository.save(tx));
-    }
-
-    @Transactional
     public Map<String, Object> uploadCsv(User user, MultipartFile file, String bankFormat) {
         List<TransactionDto> imported = new ArrayList<>();
         List<Map<String, Object>> errors = new ArrayList<>();

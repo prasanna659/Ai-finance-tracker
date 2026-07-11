@@ -120,6 +120,29 @@ function SubCard({ sub, onStatusChange, isPending }) {
           </button>
         </div>
       )}
+      {sub.status === 'PAUSED' && (
+        <button
+          onClick={() => onStatusChange(sub.id, 'ACTIVE')}
+          disabled={isPending}
+          title="Resume"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '5px',
+            padding: '6px 12px',
+            borderRadius: '8px',
+            border: '1px solid #1a2d1a',
+            background: '#1a2d1a',
+            color: '#4caf7d',
+            fontSize: '12px',
+            fontWeight: 600,
+            cursor: 'pointer',
+            opacity: isPending ? 0.5 : 1,
+          }}
+        >
+          ▶ Resume
+        </button>
+      )}
     </div>
   )
 }

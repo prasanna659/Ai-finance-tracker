@@ -13,7 +13,6 @@ import java.time.LocalDateTime;
 public class Transaction {
 
     public enum Type { DEBIT, CREDIT }
-    public enum MoodTag { IMPULSE, PLANNED, REGRET, NECESSITY }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -44,10 +43,6 @@ public class Transaction {
 
     @Column(name = "confidence_score")
     private BigDecimal confidenceScore;
-
-    @Enumerated(EnumType.STRING)
-    @Column(name = "mood_tag")
-    private MoodTag moodTag;
 
     @Column(name = "is_reviewed")
     private Boolean isReviewed = false;

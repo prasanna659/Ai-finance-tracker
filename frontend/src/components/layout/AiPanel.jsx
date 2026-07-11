@@ -1,18 +1,18 @@
 import { useState, useRef, useEffect } from 'react'
-import { Send, Bot, Sparkles, Zap } from 'lucide-react'
+import { Send, Bot, Zap } from 'lucide-react'
 import { useQuery, useMutation } from '@tanstack/react-query'
 import { aiApi } from '../../lib/api'
 
 const QUICK_PROMPTS = [
-  'Am I overspending on food?',
-  'Which subscriptions should I cancel?',
-  'Compare this month vs last month',
-  'How can I save ₹10,000/month?',
+  'Am I overspending?',
+  'Top spending category?',
+  'How to save more?',
+  'Budget advice',
 ]
 
 export default function AiPanel() {
   const [messages, setMessages] = useState([
-    { role: 'assistant', content: "Hi! I'm your WealthMind AI coach. Ask me anything about your finances — spending patterns, savings goals, or budget advice." }
+    { role: 'assistant', content: "Hi! Ask me anything about your finances — spending patterns, savings goals, or budget advice." }
   ])
   const [input, setInput] = useState('')
   const bottomRef = useRef(null)
@@ -99,6 +99,16 @@ export default function AiPanel() {
               }
             >
               {m.content}
+              {m.data && typeof m.data === 'object' && !Array.isArray(m.data) && (
+                <div className="mt-2 pt-2" style={{ borderTop: '1px solid #1e2430' }}>
+                  {Object.entries(m.data).map(([key, val]) => (
+                    <div key={key} className="flex justify-between gap-2 text-xs py-0.5">
+                      <span style={{ color: '#8b92a5' }}>{key}</span>
+                      <span style={{ color: '#4caf7d', fontWeight: 600 }}>{String(val)}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         ))}
@@ -115,13 +125,10 @@ export default function AiPanel() {
       {/* Quick prompts */}
       <div className="px-3 py-2 border-t" style={{ borderColor: '#1e2430' }}>
         <div className="flex flex-wrap gap-1 mb-2">
-          {QUICK_PROMPTS.slice(0, 2).map((p, i) => (
-            <button
-              key={i}
-              onClick={() => send(p)}
+          {QUICK_PROMPTS.map((p, i) => (
+            <button key={i} onClick={() => send(p)}
               className="text-xs px-2 py-1 rounded-full hover:opacity-80 transition-opacity"
-              style={{ background: '#1e2430', color: '#8b92a5' }}
-            >
+              style={{ background: '#1e2430', color: '#8b92a5' }}>
               {p}
             </button>
           ))}

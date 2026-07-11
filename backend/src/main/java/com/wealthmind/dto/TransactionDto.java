@@ -19,7 +19,6 @@ public class TransactionDto {
     private LocalDate date;
     private String category;
     private BigDecimal confidenceScore;
-    private Transaction.MoodTag moodTag;
     private Boolean isReviewed;
     private Boolean isAnomaly;
     private String notes;
@@ -36,7 +35,6 @@ public class TransactionDto {
             .date(t.getDate())
             .category(t.getCategory())
             .confidenceScore(t.getConfidenceScore())
-            .moodTag(t.getMoodTag())
             .isReviewed(t.getIsReviewed())
             .isAnomaly(t.getIsAnomaly())
             .notes(t.getNotes())

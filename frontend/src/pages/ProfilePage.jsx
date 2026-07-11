@@ -64,9 +64,10 @@ export default function ProfilePage() {
     })
   }
 
-  const usedCalls = quota?.used ?? quota?.usedCalls ?? 0
-  const totalCalls = quota?.limit ?? quota?.totalCalls ?? 50
-  const remainingCalls = quota?.remaining ?? (totalCalls - usedCalls)
+  // Backend returns { remaining: X, total: 20 }
+  const totalCalls = quota?.total ?? 20
+  const usedCalls = totalCalls - (quota?.remaining ?? totalCalls)
+  const remainingCalls = quota?.remaining ?? 0
   const quotaPct = totalCalls > 0 ? Math.min(100, (usedCalls / totalCalls) * 100) : 0
   const quotaColor = quotaPct > 80 ? '#e05a5a' : quotaPct > 50 ? '#e09040' : '#4caf7d'
 

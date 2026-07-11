@@ -59,10 +59,3 @@ export function getMonthRange(monthYear) {
 export function clsx(...classes) {
   return classes.filter(Boolean).join(' ')
 }
-
-export const MOOD_STYLES = {
-  IMPULSE:   { bg: '#2d1a1a', text: '#e05a5a', label: 'Impulse' },
-  PLANNED:   { bg: '#1a2d1a', text: '#4caf7d', label: 'Planned' },
-  REGRET:    { bg: '#2d2214', text: '#e09040', label: 'Regret' },
-  NECESSITY: { bg: '#1a1a2d', text: '#6fa0e0', label: 'Necessity' },
-}

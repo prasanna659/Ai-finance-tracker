@@ -1,0 +1,61 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/wealthmind?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: root
+    password: Prasanna@123
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+  flyway:
+    enabled: false
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    
+  #   spring:
+  # flyway:
+  #   enabled: false
+
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+jwt:
+  secret: ${JWT_SECRET:changethissecrettoatleast32characterslong}
+  expiry-minutes: ${JWT_EXPIRY_MINUTES:60}
+  refresh-expiry-days: ${REFRESH_TOKEN_EXPIRY_DAYS:30}
+
+anthropic:
+  api-key: ${ANTHROPIC_API_KEY:}
+  model: ${AI_MODEL:claude-3-5-sonnet-20241022}
+  max-tokens: 1024
+  calls-per-user-per-day: ${AI_CALLS_PER_USER_PER_DAY:20}
+
+razorpay:
+  key-id: ${RAZORPAY_KEY_ID:}
+  key-secret: ${RAZORPAY_KEY_SECRET:}
+
+logging:
+  level:
+    com.wealthmind: INFO
+    org.springframework.security: WARN
+receipt:
+  upload:
+    dir: ${RECEIPT_UPLOAD_DIR:uploads/receipts}
+
+tesseract:
+  data:
+    path: ${TESSERACT_DATA_PATH:/usr/share/tesseract-ocr/4.00/tessdata}

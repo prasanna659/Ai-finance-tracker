@@ -28,7 +28,8 @@ public class ProfileController {
             "id", user.getId(),
             "email", user.getEmail(),
             "fullName", user.getFullName() != null ? user.getFullName() : "",
-            "monthlyIncome", user.getMonthlyIncome()
+            "monthlyIncome", user.getMonthlyIncome(),
+            "createdAt", user.getCreatedAt() != null ? user.getCreatedAt().toString() : ""
         ));
     }
 
@@ -46,7 +47,8 @@ public class ProfileController {
             "id", user.getId(),
             "email", user.getEmail(),
             "fullName", user.getFullName() != null ? user.getFullName() : "",
-            "monthlyIncome", user.getMonthlyIncome()
+            "monthlyIncome", user.getMonthlyIncome(),
+            "createdAt", user.getCreatedAt() != null ? user.getCreatedAt().toString() : ""
         ));
     }
 }

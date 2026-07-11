@@ -58,11 +58,10 @@ export const txApi = {
     return api.post('/transactions/upload', form)
   },
   updateCategory: (id, category) => api.patch(`/transactions/${id}/category`, { category }),
-  updateMood: (id, moodTag) => api.patch(`/transactions/${id}/mood`, { moodTag }),
   summary: (from, to) => api.get('/transactions/summary', { params: { from, to } }),
 }
 
-// AI
+// AI (unified coach — includes chat, what-if, projections, analysis)
 export const aiApi = {
   chat: (message) => api.post('/ai/chat', { message }),
   nudges: () => api.get('/ai/nudges'),
@@ -107,11 +106,51 @@ export const subApi = {
   updateStatus: (id, status) => api.patch(`/subscriptions/${id}/status`, { status }),
 }
 
-// Splits
-export const splitApi = {
-  list: () => api.get('/splits'),
-  create: (data) => api.post('/splits', data),
-  settlement: (id) => api.get(`/splits/${id}/settlement`),
+// Savings Goals
+export const goalApi = {
+  list: () => api.get('/goals'),
+  create: (data) => api.post('/goals', data),
+  contribute: (id, amount) => api.post(`/goals/${id}/contribute`, { amount }),
+  update: (id, data) => api.put(`/goals/${id}`, data),
+  delete: (id) => api.delete(`/goals/${id}`),
+}
+
+// Bill Reminders
+export const billApi = {
+  list: () => api.get('/bills'),
+  upcoming: (days = 30) => api.get('/bills/upcoming', { params: { days } }),
+  create: (data) => api.post('/bills', data),
+  markPaid: (id) => api.patch(`/bills/${id}/paid`),
+  delete: (id) => api.delete(`/bills/${id}`),
+}
+
+// Setu Account Aggregator
+export const setuApi = {
+  initiateSync: () => api.post('/setu/initiate-sync'),
+  consents: () => api.get('/setu/consents'),
+}
+
+// Payments
+export const paymentApi = {
+  createOrder: (data) => api.post('/payments/create-order', data),
+  verify: (data) => api.post('/payments/verify', data),
+  history: (page = 0, size = 20) => api.get(`/payments/history?page=${page}&size=${size}`),
+}
+
+// Notifications
+export const notificationApi = {
+  list: () => api.get('/notifications'),
+  unreadCount: () => api.get('/notifications/unread-count'),
+  markRead: (id) => api.patch(`/notifications/${id}/read`),
+  markAllRead: () => api.post('/notifications/read-all'),
+  delete: (id) => api.delete(`/notifications/${id}`),
+}
+
+// Health Score
+export const healthApi = {
+  latest: () => api.get('/health-score'),
+  refresh: () => api.post('/health-score/refresh'),
+  history: () => api.get('/health-score/history'),
 }
 
 // Profile

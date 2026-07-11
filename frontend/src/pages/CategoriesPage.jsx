@@ -27,19 +27,15 @@ export default function CategoriesPage() {
     enabled: !!from && !!to,
   })
 
-  // Normalise: summary may be an array or an object with a `categories` key
-  const rawCategories = Array.isArray(summary)
-    ? summary
-    : summary?.categories ?? []
+  // Fix: backend returns { byCategory: { CategoryName: amount }, ... }
+  // not summary.categories — map it to an array
+  const categories = Object.entries(summary?.byCategory || {})
+    .filter(([name]) => name && name !== 'null')
+    .map(([category, total]) => ({ category, total: Number(total) }))
+    .sort((a, b) => b.total - a.total)
 
-  // Sort by total descending
-  const categories = [...rawCategories].sort((a, b) => Number(b.total ?? b.amount ?? 0) - Number(a.total ?? a.amount ?? 0))
-
-  const maxAmount = categories.length > 0
-    ? Number(categories[0].total ?? categories[0].amount ?? 0)
-    : 0
-
-  const grandTotal = categories.reduce((acc, c) => acc + Number(c.total ?? c.amount ?? 0), 0)
+  const maxAmount = categories.length > 0 ? categories[0].total : 0
+  const grandTotal = categories.reduce((acc, c) => acc + c.total, 0)
 
   const inputStyle = {
     background: '#131920',
@@ -149,9 +145,8 @@ export default function CategoriesPage() {
           }}
         >
           {categories.map((cat, i) => {
-            const name = cat.category || cat.name || 'Other'
-            const amount = Number(cat.total ?? cat.amount ?? 0)
-            const count = cat.count ?? cat.transactionCount ?? null
+            const name = cat.category || 'Other'
+            const amount = cat.total
             const pct = maxAmount > 0 ? (amount / maxAmount) * 100 : 0
             const style = getCategoryStyle(name)
 
@@ -168,11 +163,6 @@ export default function CategoriesPage() {
                 {/* Header */}
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
                   <CategoryPill category={name} />
-                  {count !== null && (
-                    <span style={{ color: '#444d5e', fontSize: '11px' }}>
-                      {count} txn{count !== 1 ? 's' : ''}
-                    </span>
-                  )}
                 </div>
 
                 {/* Amount */}

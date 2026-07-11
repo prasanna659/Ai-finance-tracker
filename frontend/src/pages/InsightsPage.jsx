@@ -6,7 +6,7 @@ import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Legend
 } from 'recharts'
 import { insightApi } from '../lib/api'
-import { formatINR, getCurrentMonthYear, getCategoryStyle } from '../lib/utils'
+import { formatINR, getCurrentMonthYear, getCategoryStyle, formatDate } from '../lib/utils'
 import PageHeader from '../components/ui/PageHeader'
 import CategoryPill from '../components/ui/CategoryPill'
 
@@ -156,7 +156,7 @@ export default function InsightsPage() {
               <div key={i} className="flex items-center justify-between p-3 rounded-lg" style={{ background: '#0d1117' }}>
                 <div>
                   <p className="text-sm font-medium" style={{ color: '#e8eaf0' }}>{a.merchant}</p>
-                  <p className="text-xs" style={{ color: '#8b92a5' }}>{a.date} · <CategoryPill category={a.category} size="xs" /></p>
+                  <p className="text-xs" style={{ color: '#8b92a5' }}>{formatDate(a.date)} · <CategoryPill category={a.category} size="xs" /></p>
                 </div>
                 <p className="text-sm font-bold" style={{ color: '#e09040' }}>{formatINR(a.amount)}</p>
               </div>

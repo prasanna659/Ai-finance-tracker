@@ -24,7 +24,7 @@ public interface TransactionRepository extends JpaRepository<Transaction, Long> 
                                            @Param("to") LocalDate to,
                                            @Param("category") String category);
 
-    @Query("SELECT t.category, SUM(t.amount) FROM Transaction t WHERE t.user = :user AND t.date BETWEEN :from AND :to AND t.type = 'DEBIT' GROUP BY t.category ORDER BY SUM(t.amount) DESC")
+    @Query("SELECT t.category, SUM(t.amount) FROM Transaction t WHERE t.user = :user AND t.date BETWEEN :from AND :to AND t.type = 'DEBIT' AND t.category IS NOT NULL GROUP BY t.category ORDER BY SUM(t.amount) DESC")
     List<Object[]> findCategoryTotals(@Param("user") User user,
                                       @Param("from") LocalDate from,
                                       @Param("to") LocalDate to);
